@@ -1,0 +1,14 @@
+version: '3.8'
+services:
+  api:
+    image: docker.io/mariog/yt-workout-bot:latest
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    environment:
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+      - BOT_TOKEN=${BOT_TOKEN}
+      - GOOGLE_SERVICE_ACCOUNT_EMAIL=${GOOGLE_SERVICE_ACCOUNT_EMAIL}
+      - GOOGLE_PRIVATE_KEY=${GOOGLE_PRIVATE_KEY}
+      - GOOGLE_SPREADSHEET_ID=${GOOGLE_SPREADSHEET_ID}
+      - TZ=America/Mexico_City
+      - TELEGRAM_ALLOWED_USER_NAME=${TELEGRAM_ALLOWED_USER_NAME}
